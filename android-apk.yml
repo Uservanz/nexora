@@ -1,0 +1,38 @@
+name: Build NEXORA Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android platform folder
+        run: |
+          flutter create --platforms=android --project-name=nexora --org=com.nexora /tmp/nexora_scaffold
+          cp -R /tmp/nexora_scaffold/android ./android
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Check code
+        run: flutter analyze
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXORA-Android-APK
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
