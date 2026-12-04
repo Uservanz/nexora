@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -7,14 +8,17 @@ class AppTheme {
       brightness: Brightness.dark,
       surface: const Color(0xFF11131B),
     );
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: const Color(0xFF0B0D14),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: const Color(0xFF151925),
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+        ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Color(0xFF0B0D14),
@@ -29,14 +33,17 @@ class AppTheme {
       seedColor: seed,
       brightness: Brightness.light,
     );
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: const Color(0xFFF6F7FB),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+        ),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Color(0xFFF6F7FB),
